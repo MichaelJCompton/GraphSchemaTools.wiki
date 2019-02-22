@@ -1,6 +1,8 @@
 ### GraphSchema Docs
 
-* **(Example)[Example]**
+* **[[Example]]**
+    * **[[Running GraphSchema]]**
+    * **[[Example Mutations and Queries]]**
 * **[[Schema Conventions]]**
 * **[[How to use GraphSchema]]**
 * **[[Docker and Kubernetes]]**
