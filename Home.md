@@ -26,7 +26,7 @@ GraphSchema exposes a GraphQL endpoint over http, so you can consume it however 
 
 ## More Info
 
-Explore these docs and look at the [[Example]].
+Explore these docs and look at the (Example)[Example].
 
 Check out the [[Roadmap and Issues]] to see where it's heading.
 
