@@ -96,5 +96,7 @@ and insert the Id as a variable
 }
 ```
 
+Or you can insert the Id directly into the query.
+
 [[https://github.com/MichaelJCompton/GraphSchemaTools/wiki/Example/GetAuthorResult.png]]
 
