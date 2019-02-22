@@ -1,5 +1,7 @@
 This example shows how to get a running GraphQL API with GraphSchema.
 
+The example schema is [here](https://github.com/MichaelJCompton/GraphSchemaTools/blob/master/GraphSchema.Examples/AuthorPosts/AuthorPosts.graphql).  The instructions below get you to clone the example respository if you wish.
+
 ## How to run GraphSchema
 
 There's three steps to get from a GraphQL schema file to a running API.  
