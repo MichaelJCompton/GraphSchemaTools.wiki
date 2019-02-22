@@ -13,7 +13,7 @@ I'm using Insomnia in the examples below.
 
 The example [mutations](https://github.com/MichaelJCompton/GraphSchemaTools/blob/master/GraphSchema.Examples/AuthorPosts/mutations) have some samples of how to add data using the API.  For example, I pasted the mutation to add an author into insomnia
 
-[[AddAuthor]]
+[[https://github.com/MichaelJCompton/GraphSchemaTools/wiki/Example/AddAuthor.png]]
 
 added, the variables
 
@@ -28,7 +28,7 @@ added, the variables
 
 made sure it was posting json to the right http endpoint, and ran the mutation, resulting in.
 
-[[AddAuthorResult]]
+[[https://github.com/MichaelJCompton/GraphSchemaTools/wiki/Example/AddAuthorResult.png]]
 
 Adding posts is similar (just make sure the uid links to the right author).  E.G. running
 
@@ -59,13 +59,36 @@ with variables
 
 gives
 
-[[AddPostResult]]
+[[https://github.com/MichaelJCompton/GraphSchemaTools/wiki/Example/AddPostResult.png]]
 
 ### Query data
 
 Add some more data and then try the example [queries](https://github.com/MichaelJCompton/GraphSchemaTools/blob/master/GraphSchema.Examples/AuthorPosts/queries).
 
-For example, use the ID of an author 
+For example, to query for all authors.
+
+```
+query queryAuthor {
+  queryAuthor {
+    id,
+    name
+  }
+}
+```
+
+Or, get an individual author with the query
+
+```
+query getAuthor($inp: ID!) {
+  getAuthor(id: $inp) {
+    id,
+    name,
+    posts { title }
+  }
+}
+```
+
+and insert the Id as a variable
 
 ```
 {
@@ -73,8 +96,5 @@ For example, use the ID of an author
 }
 ```
 
-to get their data
-
-
-[[GetAuthorResult]]
+[[https://github.com/MichaelJCompton/GraphSchemaTools/wiki/Example/GetAuthorResult.png]]
 
