@@ -17,12 +17,12 @@ GraphSchema instances are stateless and designed to be easy to run as GraphQL da
 Main features
 
  - Running GraphQL API directly from schema
- - Graph database backend for a graph query langauge
+ - Graph database backend for a graph query language
  - Exposes all the Dgraph query power, plus GraphQL
  - Stateless API endpoint made for containers 
  - Easily run GraphQL API replicas against a single backend DB
 
-GraphSchema exposes a GraphQL endpoint over http, so you can consume it however you consume GraphQL.  In development and testing, you might use [insomnia](https://insomnia.rest), a [GraphQL chrome extension](https://chrome.google.com/webstore/detail/chromeiql/fkkiamalmpiidkljmicmjfbieiclmeij?hl=en), or [postman](https://www.getpostman.com/).  An app built on GraphSchema might use a javascript framework. Go, Java, etc. might post directly to the endpoint using http.
+GraphSchema exposes a GraphQL endpoint over HTTP, so you can consume it however you consume GraphQL.  In development and testing, you might use [insomnia](https://insomnia.rest), a [GraphQL chrome extension](https://chrome.google.com/webstore/detail/chromeiql/fkkiamalmpiidkljmicmjfbieiclmeij?hl=en), or [postman](https://www.getpostman.com/).  An app built on GraphSchema might use a javascript framework. Go, Java, etc. might post directly to the endpoint using HTTP.
 
 ## More Info
 
@@ -30,4 +30,4 @@ Explore these docs and look at the [[Example]].
 
 Check out the [[Roadmap and Issues]] to see where it's heading.
 
-GraphSchema is free it use.  Though, it's not open source at this stage.  I have ideas around a full featured product with the current and much larger set of features; there's also the option of open sourcing the bulk of the tool as I develop it and running a hosted GraphQL service using it as the backend.  Not making any commitments at the moment; let's just see where the winds take it :-)
+GraphSchema is free to use.  Though, it's not open source at this stage.  I have ideas around a full-featured product with the current and much larger set of features; there's also the option of open sourcing the bulk of the tool as I develop it and running a hosted GraphQL service using it as the backend.  Not making any commitments at the moment; let's just see where the winds take it :-)

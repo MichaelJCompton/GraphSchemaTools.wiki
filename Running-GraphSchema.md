@@ -1,16 +1,16 @@
 This example shows how to get a running GraphQL API with GraphSchema.
 
-The example schema is [here](https://github.com/MichaelJCompton/GraphSchemaTools/blob/master/GraphSchema.Examples/AuthorPosts/AuthorPosts.graphql).  The instructions below get you to clone the example respository if you wish.
+The example schema is [here](https://github.com/MichaelJCompton/GraphSchemaTools/blob/master/GraphSchema.Examples/AuthorPosts/AuthorPosts.graphql).  The instructions below get you to clone the example repository if you wish.
 
 ## How to run GraphSchema
 
-There's three steps to get from a GraphQL schema file to a running API.  
+There are three steps to get from a GraphQL schema file to a running API.  
 
 1) Start the Dgraph database.
-2) Initialise the database by installing the schema into it (GraphSchema's `init-dgraph --schema-file AuthorPosts.graphql ...` command).
+2) Initialize the database by installing the schema into it (GraphSchema's `init-dgraph --schema-file AuthorPosts.graphql ...` command).
 3) Start GraphSchema's GraphQL API (GraphSchema's `api-run ...` command).
 
-For this walk through it's easiest if you clone the example.
+For this walkthrough it's easiest if you clone the example.
 
 ```sh
 git clone https://github.com/MichaelJCompton/GraphSchemaTools
@@ -55,7 +55,7 @@ docker run --mount type=bind,source=<AuthorPosts-folder>,destination=/data,reado
 
 Substitute in the values for where your Dgraph is running.  
 
-The `dgraph.sh start` script uses Dgraph's defaults, so if you've used that, then Dgraph is running on localhost at port 9080.  Because GraphSchema is running in a container, you can't use localhost directly, so you either need your ip (you can try this [tip](https://nickjanetakis.com/blog/docker-tip-35-connect-to-a-database-running-on-your-docker-host) on linux), or on a mac you can use `host.docker.internal`, e.g:
+The `dgraph.sh start` script uses Dgraph's defaults, so if you've used that, then Dgraph is running on localhost at port 9080.  Because GraphSchema is running in a container, you can't use localhost directly, so you either need your ip (you can try this [tip](https://nickjanetakis.com/blog/docker-tip-35-connect-to-a-database-running-on-your-docker-host) on Linux), or, on a mac, you can use `host.docker.internal`, e.g:
 
 ```
 ./graphschema.sh init-dgraph --schema-file AuthorPosts.graphql --dgraph-alpha "host.docker.internal:9080" --verbose
@@ -65,7 +65,7 @@ The `dgraph.sh start` script uses Dgraph's defaults, so if you've used that, the
 
 Now that the database is ready, you can run GraphSchema from anywhere that can contact the database and run as many instances as you like.
 
-The helper script will bring up the GraphQL API on it's default port of 10550.
+The helper script will bring up the GraphQL API on its default port of 10550.
 
 ```
 ./graphschema.sh api-run --dgraph-alpha "<alpha-addr>:<alpha-grpc-port>"

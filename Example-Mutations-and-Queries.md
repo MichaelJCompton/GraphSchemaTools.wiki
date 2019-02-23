@@ -3,9 +3,9 @@ Once you have a GraphSchema GraphQL API endpoint up and running (see [[Running G
 
 If you followed on from [[Running GraphSchema]] and used the helper script, you'll have an API endpoint running at [http://localhost:10550/api/graphql](http://localhost:10550/api/graphql).
 
-Queries and mutations are run however you'd preffer for GraphQL.  It's just a GraphQL endpoint, so anything that can consume GraphQL should work. 
+Queries and mutations are run however you'd prefer for GraphQL.  It's just a GraphQL endpoint, so anything that can consume GraphQL should work. 
 
-In development and testing, you might use [insomnia](https://insomnia.rest), a [GraphQL chrome extension](https://chrome.google.com/webstore/detail/chromeiql/fkkiamalmpiidkljmicmjfbieiclmeij?hl=en), or [postman](https://www.getpostman.com/).  An app you write would contact the API with http POST requests. 
+In development and testing, you might use [insomnia](https://insomnia.rest), a [GraphQL chrome extension](https://chrome.google.com/webstore/detail/chromeiql/fkkiamalmpiidkljmicmjfbieiclmeij?hl=en), or [postman](https://www.getpostman.com/).  An app you write would contact the API with HTTP POST requests. 
 
 I'm using Insomnia in the examples below.
 
@@ -19,14 +19,14 @@ added, the variables
 
 ```json
 {
-	"input": {
-		"name": "A. Author",
-		"password": "aPaSSwoRd"
-	}
+    "input": {
+        "name": "A. Author",
+        "password": "aPaSSwoRd"
+    }
 }
 ```
 
-made sure it was posting json to the right http endpoint, and ran the mutation, resulting in.
+made sure it was posting json to the right HTTP endpoint, and ran the mutation, resulting in.
 
 [[https://github.com/MichaelJCompton/GraphSchemaTools/wiki/AddAuthorResult.png]]
 
@@ -47,13 +47,13 @@ with variables
 
 ```
 {
-	"input": {
-		"title": "GraphQL in Dgraph",
-		"text": "Conventions based API from declarative schema",
-		"author": {
-			"uid": "0x2"
-		}
-	}
+    "input": {
+        "title": "GraphQL in Dgraph",
+        "text": "Conventions based API from declarative schema",
+        "author": {
+            "uid": "0x2"
+        }
+    }
 }
 ```
 
@@ -92,7 +92,7 @@ and insert the Id as a variable
 
 ```
 {
-	"inp": "0x2"
+    "inp": "0x2"
 }
 ```
 

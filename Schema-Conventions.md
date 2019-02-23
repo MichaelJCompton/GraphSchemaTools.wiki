@@ -9,7 +9,7 @@ In general, you write a schema with the types you want, and the mutations and qu
 * Valid GraphQL types, enums, references, lists and null/not-null should be ok.  
 * GraphQL scalar types int, float, string and boolean are accepted
 * GraphSchema also accepts a `DateTime` scalar type (maps to dgraph `datetime` type)
-* A type can have at most one `ID` field, which can't appear on the corresponding input type.  (at the moment this maps to Dgraph UID, but soon graphschema will allow ID's to be input and GraphSchema will ensure uniqueness: e.g. user names) 
+* A type can have at most one `ID` field, which can't appear on the corresponding input type.  (at the moment this maps to Dgraph UID, but soon GraphSchema will allow ID's to be input and GraphSchema will ensure uniqueness: e.g. user names) 
 
 E.G.
 
@@ -34,7 +34,7 @@ enum PostType {
 
 ## Inputs
 
-A type can have a corresponding input type that has a subset of the type's fields.
+A type `T` can have a corresponding input type `TInput` that has a subset of the type's fields.
 
 E.G
 
@@ -58,11 +58,11 @@ input PostInput {
 }
 ```
 
-The an ID field can't apear in the input type
+The ID field can't appear in the input type
 
 ## Mutations
 
-Any type `T` can have a mutation called `addT`.  The mutation must have a single argument of type `inputT`.
+Any type `T` can have a mutation called `addT`.  The mutation must have a single argument of type `TInput`.
 
 E.G
 
@@ -73,16 +73,16 @@ type Mutation {
 }
 ```
 
-Running the mutation will add a new record of type `T and return it.
+Running the mutation will add a new record of type `T` and return it.
 
 Limitations : 
 
 - currently links to existing data must be supplied as a uid in the input: e.g the input for a post should have `{ "input": { ..., "author": { "uid": "0x2" } }}`.  This will change to the actual field name soon.
-- it's not yet possible to have an array of links.  E.g. an input type can't yet have a field `f: [T!]!` (the work around is to use the `INV` annotation)
+
 
 ## Queries
 
-There's three query types currently supported:
+Three query types are currently supported:
 
 - get: get an individual by Id
 - query: query the type using [Dgraph query functions](https://docs.dgraph.io/query-language/#functions)
@@ -132,7 +132,7 @@ The Dgraph rules about indexes apply.
 
 ### Query translation
 
-As well as the queries translated by convention above, GraphSchema also to set a translation for a query as a given valid Dgraph query.
+As well as the queries translated by convention above, GraphSchema also allows to set a translation for a query.
 
 E.G.
 
@@ -153,17 +153,17 @@ tells GraphSchema to use the file `GraphSchema.Translation.MostLikedPost` to hel
 The translation file is part of a Dgraph query (minus the external braces), that must have a
 
 ```
-mostLikedPost as var(...
+mostLikedPost as var ...
 ```
 
-as it's final result.  GraphSchema will wrap that in the variables definitions passed into the query as well as a query result that extracts the result.  E.G
+as its final result.  GraphSchema will wrap that in the variables definitions passed into the query as well as a query result that extracts the result.  E.G
 
 ```
-query mostliked($query: String!) {          <-- GraphQL variable definitions
+query mostliked($query: String!) {             <-- GraphQL variable definitions
   ...
-  mostLikedPost as...                       <-- translation file inserted 
+  mostLikedPost as...                          <-- translation file inserted 
 
-  mostLikedPost((func: uid(mostLikedPost))  <-- translation of GraphQL inserted here
+  mostLikedPost((func: uid(mostLikedPost))...  <-- translation of GraphQL inserted here
 }
 ```
 
@@ -222,15 +222,15 @@ Annotation `# [GraphSchema] author INV posts` specifies that edges author and po
 
 Annotation `# [GraphSchema] ApiKeys` enforces API keys for all access to the API - see [[Security]]
 
-## Secrets
+### Secrets
 
-If an input type is annoted as
+If an input type is annotated as
 
 ```
 # [GraphSchema] AuthorInput . password -> Secret
 ```
 
-GraphSchema creates the corresponding type (`Author`) with a Dgraph `password` type edge.  GraphSchema will expect a password in the input type which is passed thrugh to Dgraph, encrypted and stored.  The query type is then permitted to check the password by extending the get type
+GraphSchema creates the corresponding type (`Author`) with a Dgraph `password` type edge.  GraphSchema will expect a password in the input type which is passed through to Dgraph, encrypted and stored.  The query type is then permitted to check the password by extending the get type
 
 ```
 type Query {
@@ -241,9 +241,9 @@ type Query {
 
 A get with the correct Id and password will return the corresponding record.  An incorrect pair returns null.
 
-Because secrets are stored encrypted, once stored they can't be retried, only checked against with a get.
+Because secrets are stored encrypted, once stored they can't be retrieved, only checked against with a get.
 
-(Once the ID type is extened to things other than Dgraph uid (e.g. usernames) this allows for example easy login checking.
+(Once the ID type is extended to things other than Dgraph uid (e.g. usernames) this allows, for example, easy login checking.)
 
 ## To Come
 
