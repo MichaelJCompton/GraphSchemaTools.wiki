@@ -97,7 +97,7 @@ E.G.
 ```
 type Query {
   ...  
-  GetPost(id: ID!): Post
+  GetPost(id: ID!): Post!
   ...
 }
 ```
