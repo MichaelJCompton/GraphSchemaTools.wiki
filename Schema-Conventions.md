@@ -6,7 +6,7 @@ In general, you write a schema with the types you want, and the mutations and qu
 
 ## Types
 
-* Valid GraphQL types, enums, references, lists and null/not-null should be ok.  
+* Valid GraphQL types, enums, references, lists and nullable/not-null should be ok.  
 * GraphQL scalar types int, float, string and boolean are accepted
 * GraphSchema also accepts a `DateTime` scalar type (maps to dgraph `datetime` type)
 * A type can have at most one `ID` field, which can't appear on the corresponding input type.  (at the moment this maps to Dgraph UID, but soon GraphSchema will allow ID's to be input and GraphSchema will ensure uniqueness: e.g. user names) 
