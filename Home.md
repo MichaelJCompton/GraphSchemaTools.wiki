@@ -12,7 +12,7 @@ GraphSchema is currently released as an early alpha in a container image in the 
 
 GraphSchema runs a GraphQL API using Dgraph as a backend database.  All it needs to serve the API is a GraphQL schema file and a connection to a Dgraph database.
 
-GraphSchema instances are stateless and designed to be easy to run as GraphQL data services for Dgraph.  Once GraphSchema has installed a schema and some metadata in Dgraph, you can scale up your GraphSchema endpoints per load, stop and restart GraphSchema, run GraphSchema from a different host/container/pod.  An app built on GraphSchema can easily bring up and tear down dev and test environments in kubernetes, etc.
+GraphSchema instances are stateless and designed to be easy to run as GraphQL data services.  Once GraphSchema has installed a schema and some metadata in Dgraph, you can scale up your GraphSchema endpoints per load, stop and restart GraphSchema, run GraphSchema from a different host/container/pod.  An app built on GraphSchema can easily bring up and tear down dev and test environments in kubernetes, etc.
 
 Main features
 
