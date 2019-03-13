@@ -19,7 +19,7 @@ cd GraphSchemaTools/GraphSchema.Examples/AuthorPosts/
 
 ### Start Dgraph
 
-If you're new to Dgraph, you should check the [Dgraph getting started docs](https://docs.dgraph.io/get-started/).  
+If you're new to Dgraph, you should check the [Dgraph getting started docs](https://docs.dgraph.io/get-started/). (current version of GraphSchema was tested against Dgraph v1.0.9, that'll be moved up to v1.0.12 when it's released)  
 
 You can run Dgraph locally on the same machine as GraphSchema, remotely, using docker, or using kubernetes.  All GraphSchema needs is to be able to contact Dgraph.
 

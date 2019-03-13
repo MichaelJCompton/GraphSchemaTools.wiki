@@ -4,4 +4,4 @@ Supports protecting GraphSchema endpoint with API keys.
 
 Can add a cert and run on https.
 
-...more to come
+...explaination to come
