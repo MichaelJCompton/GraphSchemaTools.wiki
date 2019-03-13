@@ -44,13 +44,13 @@ Both `./graphschema.sh` and `docker run mjcomp/graphschema` show the help menu.
 To initialise the example database using the helper script:
 
 ```sh
-./graphschema.sh init-dgraph --schema-file AuthorPosts.graphql --dgraph-alpha "<alpha-addr>:<alpha-grpc-port>"  --verbose
+./graphschema.sh init-dgraph --schema-file AuthorPosts.graphql --dgraph-alpha "<alpha-addr>:<alpha-grpc-port>"  --force --verbose
 ```
 
 or, directly with docker (you'll need to mount the input file into the container):
 
 ```sh
-docker run --mount type=bind,source=<AuthorPosts-folder>,destination=/data,readonly mjcomp/graphschema init-dgraph --schema-file /data/AuthorPosts.graphql --dgraph-alpha "<alpha-addr>:<alpha-grpc-port>"  --verbose
+docker run --mount type=bind,source=<AuthorPosts-folder>,destination=/data,readonly mjcomp/graphschema init-dgraph --schema-file /data/AuthorPosts.graphql --dgraph-alpha "<alpha-addr>:<alpha-grpc-port>"  --force --verbose
 ```
 
 Substitute in the values for where your Dgraph is running.  
@@ -58,7 +58,7 @@ Substitute in the values for where your Dgraph is running.
 The `dgraph.sh start` script uses Dgraph's defaults, so if you've used that, then Dgraph is running on localhost at port 9080.  Because GraphSchema is running in a container, you can't use localhost directly, so you either need your ip (you can try this [tip](https://nickjanetakis.com/blog/docker-tip-35-connect-to-a-database-running-on-your-docker-host) on Linux), or, on a mac, you can use `host.docker.internal`, e.g:
 
 ```
-./graphschema.sh init-dgraph --schema-file AuthorPosts.graphql --dgraph-alpha "host.docker.internal:9080" --verbose
+./graphschema.sh init-dgraph --schema-file AuthorPosts.graphql --dgraph-alpha "host.docker.internal:9080" --force --verbose
 ```
 
 ### Run the GraphSchema GraphQL API
@@ -75,6 +75,12 @@ Or, in docker:
 
 ```
 docker run -p 10550:10550 mjcomp/graphschema api-run --dgraph-alpha "<alpha-addr>:<alpha-grpc-port>"
+```
+
+I'm on a Mac, so I use
+
+```
+./graphschema.sh api-run --dgraph-alpha "host.docker.internal:9080"
 ```
 
 ## Running queries and mutations
