@@ -54,7 +54,7 @@ query queryEnvironments {
 }
 ```
 
-To run that, you'd typically make a [POST](https://graphql.org/learn/serving-over-http/#post-request) to the GraphQL endpoint.  In a deployment pipeline, that might be from a script or in-code, but you can also use a GraphQL client like [insomnia](https://insomnia.rest).  In the post request, you'll need to set the authorization header with `X-GraphSchemaIO-ApiKey key-id:key-secret`, replacing `key-id` and `key-secret` with the authentication credentials you were supplied with.
+To run that, you'd typically make a [POST](https://graphql.org/learn/serving-over-http/#post-request) to the GraphQL endpoint.  In a deployment pipeline, that might be from a script or in-code, but you can also use a GraphQL client like [insomnia](https://insomnia.rest).  In the post request, you'll need to set the authorization header with the credentials you were supplied with.
 
 That environments query will return a typical GraphQL response like
 
@@ -118,7 +118,7 @@ query getDgraphInstance($dgInput: ID!) {
 }
 ```
 
-Currently, while the instance is spinning up you won't get a response.  You know it's up when `getDgraphInstance` returns all the details.  Soon you'll get a response indicating "pending" or "deploying" while the instance being created.  After it's up for a second or two, you can still get a response of `"Status(StatusCode=Unknown, Detail=\"Please retry again, server is not ready to accept requests\")"` from Dgraph.  That just means all the infrastructure is deployed, but Dgraph alpha and zero haven't completely sorted out themselves out, which only takes a few seconds.
+Currently, while the instance is spinning up you won't get a response.  You know it's up when `getDgraphInstance` returns all the details.  Soon you'll get a response indicating "pending" or "deploying" while the instance being created.  For a second or two after it's first up, you can still get a response of `"Status(StatusCode=Unknown, Detail=\"Please retry again, server is not ready to accept requests\")"` from Dgraph.  That just means all the infrastructure is deployed, but Dgraph alpha and zero haven't completely sorted themselves out, which only takes a few seconds.
 
 Once you've got an instance deployed, you can contact it over secured grpc in the usual ways.  For example, with the [Dgraph go client](https://github.com/dgraph-io/dgo), that would be something like:
 
