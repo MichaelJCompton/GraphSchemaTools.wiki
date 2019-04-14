@@ -1,5 +1,6 @@
-### GraphSchema Docs
+### GraphSchema 
 
+* **[[Intro|Home]]**
 * **[[Example]]**
     * **[[Running GraphSchema]]**
     * **[[Example Mutations and Queries]]**
@@ -9,3 +10,9 @@
 * **[[Security]]**
 * **[[Roadmap and Issues]]**
 
+### GraphSchema.io
+
+* **[[GraphSchema.io]]**
+* **[[Quickstart]]**
+* **[[Using GraphSchema.io]]**
+* **[[More About GraphSchema.io]]**
