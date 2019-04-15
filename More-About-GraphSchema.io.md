@@ -54,7 +54,7 @@ I'm intending to run the free alpha with limited users for a month or so (with D
 
 ### What's happening now...
 
-There's other bit's not opened up in the alpha.  For example:
+There's other bit's in development, but not opened up in the alpha.  For example:
 
 - taking backups
 - restoring from backups
