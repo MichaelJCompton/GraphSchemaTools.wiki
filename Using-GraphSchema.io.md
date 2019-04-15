@@ -9,7 +9,7 @@ To deploy a Dgraph instance you need to:
 - Call the `addDgraphInstance(...)` operation
 - Wait the minute or so it takes GraphSchema.io to spin up your infrastructure
 - Call the `getDgraphInstance(...)` operation to get the address and certificates of your new Dgraph instance
-- Connect to the instance using tls secured grpc 
+- Connect to the instance using its secured grpc address
 
 ## Environments
 
@@ -19,7 +19,7 @@ You can deploy multiple instances per environment.
 
 As a customer, you provision your environments and set limits on your spend per environment.  For example, you might provision a cheap environment that only allows basic instances for your development environment, an environment that allows lots of medium level instances for an automated and user testing environment, and the best possible for production. 
 
-In this alpha test, you're playing the role of a customer who's just starting out with GraphSchema.io, so you've provisioned one of the cheapest possible environments, that allows you to spin up at most two concurrent, basic spec Dgraph instances.  You've called this environment "Test".  You can spin up and tearn down as many instances as you like, but just two running at once.
+In this alpha test, you're playing the role of a customer who's just starting out with GraphSchema.io, so you've provisioned one of the cheapest possible environments, that allows you to spin up at most two concurrent, basic-spec Dgraph instances.  You've called this environment "Test".  You can spin up and tearn down as many instances as you like, but just two running at once.
 
 ## The GraphQL API
 
@@ -39,7 +39,7 @@ type Mutation {
 }
 ```
 
-For the alpha, I've limited API to just these 5 operations, so you can't manage your environments, change your customer data, generate new API Keys, host GraphSchema instances, etc.  (let me know if that doesn't work for you and I can leak you some extra capabilities)
+For the alpha, I've limited the GraphQL API to just these 5 operations, so you can't manage your environments, change your customer data, generate new API Keys, host GraphSchema instances, etc.  (let me know if that doesn't work for you and I can leak you some extra capabilities)
 
 
 
@@ -92,7 +92,7 @@ mutation addDgraphInstance($dgInput: DgraphInstanceInput!) {
 }
 ```
 
-You'll need to also supply input variables linking to the environment where you want to create the instance and giving the specifications of the Dgraph.
+You'll need to supply a GraphQL input variable linking to the environment where you want to create the instance and giving the specifications of the Dgraph.
 
 ```
 {
@@ -179,4 +179,4 @@ mutation deleteDgraphInstance($instance: ID!) {
 }
 ```
 
-That's it, after that, it's gone.
+That's it; after that, it's gone.
