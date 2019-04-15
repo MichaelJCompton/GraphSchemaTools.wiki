@@ -2,13 +2,13 @@
 
 GraphSchema.io is a cloud service that hosts both [Dgraph](https://github.com/dgraph-io/dgraph) and [GraphSchema](https://github.com/MichaelJCompton/GraphSchemaTools) instances.  
 
-You can trust that GraphSchema.io supports the products it hosts because it's built using Dgraph and GraphSchema :-)
-
 **It takes just one request to spin up a Dgraph instance with a direct, secured grpc connection**.  
+
+You can trust that GraphSchema.io supports the products it hosts because it's built using Dgraph and GraphSchema :-)
 
 ## Using GraphSChema.io
 
-At https://graphschema.io/api/graphql is a GraphQL API for automating the deployment of your hosted instances.
+At https://graphschema.io/api/graphql is a GraphQL API for automating the deployment of your hosted instances (a Web UI is on the way).
 
 A request to the `addDgraphInstance(...)` mutation spins up a new hosted Dgraph instance.  A query to `getDgraphInstance(...)` gets the details and certificates of an instance.  A request to `deleteDgraphInstance(...)` deletes one.
 

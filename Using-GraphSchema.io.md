@@ -1,16 +1,51 @@
 # Using GraphSchema.io
 
-GraphSchema.io splits your infrastructure into environments.  That might typically be development, testing and production environments, but could be environments per project, or however you wish.  You can deploy multiple instances per environment.
+GraphSchema.io hosts a GraphQL endpoint at https://graphschema.io/api/graphql.  Once you're a customer and have API keys, you can query the GraphQL schema from there and manage your infrastructure.
+
+To deploy a Dgraph instance you need to:
+
+- Call the `addDgraphInstance(...)` operation
+- Wait the minute or so it takes GraphSchema.io to spin up your infrastructure
+- Call the `getDgraphInstance(...)` operation to get the address and certificates of your new Dgraph instance
+- Connect to the instance using tls secured grpc 
+
+## Environments
+
+GraphSchema.io splits your infrastructure into environments.  That might typically be development, testing and production environments, but could be environments per project, or however you wish.  
+
+You can deploy multiple instances per environment.
 
 As a customer, you provision your environments and set limits on your spend per environment.  For example, you might provision a cheap environment that only allows basic instances for your development environment, an environment that allows lots of medium level instances for an automated and user testing environment, and the best possible for production. 
 
-In this alpha test, your playing the role of a customer who's just starting out with GraphSchema.io, so you've provisioned one of the cheapest possible environments, that allows you to spin up at most two concurrent, basic spec Dgraph instances.  You've called this environment "Test".  You can spin up and tearn down as many instances as you like, but just two running at once.
+In this alpha test, you're playing the role of a customer who's just starting out with GraphSchema.io, so you've provisioned one of the cheapest possible environments, that allows you to spin up at most two concurrent, basic spec Dgraph instances.  You've called this environment "Test".  You can spin up and tearn down as many instances as you like, but just two running at once.
 
-I've limited the part of the API you can access, so you can't manage your environments, change your customer data, etc.  (let me know if that doesn't work for you and I can leak you some extra capabilities)
+## The GraphQL API
+
+For the purposes of the alpha, you can use the API to find out about your environment and create Dgraph instances.  That's these 5 GraphQL operations.
+
+```
+type Query {
+    getEnvironment(id: ID!): Environment!
+    queryEnvironment(nameSearchTerms: [String!]): [Environment!]!
+
+    getDgraphInstance(id: ID!): DgraphInstance!
+}
+
+type Mutation {
+    addDgraphInstance(inputData: DgraphInstanceInput!): DgraphInstance!
+    deleteDgraphInstance(inputData: ID!): String
+}
+```
+
+For the alpha, I've limited API to just these 5 operations, so you can't manage your environments, change your customer data, generate new API Keys, host GraphSchema instances, etc.  (let me know if that doesn't work for you and I can leak you some extra capabilities)
+
+
 
 ## How to Deploy a Dgraph Instance
 
-GraphSchema.io hosts a GraphQL endpoint at https://graphschema.io/api/graphql.  Once you're a customer and have API keys, you can query the GraphQL schema from there and manage your infrastructure.
+You create a Dgraph instance in an environment, so you'll need to know the `ID` of your "Test" environment.
+
+### Find the Right Environment
 
 For example, you can find your "Test" environment with the GraphQL query.
 
@@ -24,9 +59,9 @@ query queryEnvironments {
 }
 ```
 
-To run that, you'd typically make a [POST](https://graphql.org/learn/serving-over-http/#post-request) to the GraphQL endpoint.  In a deployment pipeline, that might be from a script or in-code, but you can also use a GraphQL client like [insomnia](https://insomnia.rest).  In the post request, you'll need to set the authorization header with the credentials you were supplied with.
+To run that, you'd typically make a [HTTP POST](https://graphql.org/learn/serving-over-http/#post-request) to the GraphQL endpoint.  In a deployment pipeline, that might be from a script or in-code, but you can also use GraphQL interactively using a client like [insomnia](https://insomnia.rest).  In the post request, you'll need to set the authorization header with the customer credentials you were supplied with.
 
-That environments query will return a typical GraphQL response like
+The environments query will return a typical GraphQL json response like
 
 ```
 {
@@ -43,7 +78,9 @@ That environments query will return a typical GraphQL response like
 }
 ```
 
-Adding a Dgraph instance is just a matter of running the `addDgraphInstance` mutation.  For example:
+### Create a Dgraph Instance
+
+Adding a Dgraph instance is just a matter of running the `addDgraphInstance` mutation.  The result is the Id the Dgraph instance will have once it's created. For example:
 
 ```
 mutation addDgraphInstance($dgInput: DgraphInstanceInput!) {
@@ -57,26 +94,30 @@ You'll need to also supply input variables linking to the environment where you 
 
 ```
 {
-	"dgInput": {
-		"replicas": 1,
-		"shards": 1,
-		"storageGB": 3,
-		"env": {
-			"id": "0x7"
-		}
-	}
+  "dgInput": {
+    "replicas": 1,
+    "shards": 1,
+    "storageGB": 3,
+    "env": {
+      "id": "0x7"
+    }
+  }
 }
 ```
 
 Because this is an alpha, and your playing the role of a customer who bought an environment in which you can only provision basic instances, you can't replicate or shard your data or request machine specs.  In the full version, you can spin up Dgraph instances with higher spec machines, shard your database and replicate those shards across multiple machines.
 
-(Note that the operations currently present an `Id` that maps directly to a Dgraph UID in the backend database.  That's just for my testing and tracking, and will disapear soon.  After that, you'll only see an id I mint for you.  That'll be something like the `dgraphId` currently presented, e.g: `"dgraphId": "ab075ee5"`.
+(Note that the operations currently present an `Id` that maps directly to a Dgraph UID in the backend database.  That's just for my testing and tracking, and will disapear soon.  After that, you'll only see an Id that GraphSchema.io mints for you.  That'll be something like the `dgraphId` currently presented, e.g: `"dgraphId": "ab075ee5"`.
 
-It takes a maximum of about 2 minutes for the instance to spin up.  Once the instance has been deployed, you can grab out all it's connection details by supplying the id you got from the mutation into the GraphQL query:
+It takes a maximum of about 2 minutes for the instance to spin up.  
+
+### Find the Connection Details
+
+Once the instance has been deployed, you can grab it's connection details and certificates using the `getDgraphInstance` query.  For example, if the add mutation told you the Dgraph will have Id "0x93", then you can get its details with:
 
 ```
-query getDgraphInstance($dgInput: ID!) {
-  getDgraphInstance(id: $dgInput) {
+query getDgraphInstance {
+  getDgraphInstance(id: "0x93") {
     dgraphId
     address
     certificates {
@@ -90,7 +131,11 @@ query getDgraphInstance($dgInput: ID!) {
 
 Currently, while the instance is spinning up you won't get a response.  You know it's up when `getDgraphInstance` returns all the details.  Soon you'll get a response indicating "pending" or "deploying" while the instance being created.  For a second or two after it's first up, you can still get a response of `"Status(StatusCode=Unknown, Detail=\"Please retry again, server is not ready to accept requests\")"` from Dgraph.  That just means all the infrastructure is deployed, but Dgraph alpha and zero haven't completely sorted themselves out, which only takes a few seconds.
 
-Once you've got an instance deployed, you can contact it over secured grpc in the usual ways.  For example, with the [Dgraph go client](https://github.com/dgraph-io/dgo), that would be something like:
+### Connect to your Dgraph Instance
+
+Your Dgraph instance has an `address` and tls `certificates`, so you connect straight to it over grpc as you normally would with a Dgraph client library.
+
+For example, with the [Dgraph go client](https://github.com/dgraph-io/dgo), that would be something like:
 
 ```
 peerCert, err := tls.LoadX509KeyPair(clientCert, clientKey)

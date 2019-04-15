@@ -18,14 +18,14 @@ with some input data about the instance you want
 
 ```
 {
-	"dgInput": {
-		"replicas": 1,
-		"shards": 1,
-		"storageGB": 3,
-		"env": {
-			"id": "0x7"
-		}
-	}
+  "dgInput": {
+    "replicas": 1,
+    "shards": 1,
+    "storageGB": 3,
+    "env": {
+      "id": "0x7"
+    }
+  }
 }
 ```
 
