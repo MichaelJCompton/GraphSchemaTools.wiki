@@ -1,6 +1,6 @@
 # More About GraphSchema.io
 
-Here's some more in-depth info about the GraphSchema.io project.
+Here's some more info about the GraphSchema.io project.
 
 ## Automation First
 
@@ -22,7 +22,9 @@ As well as automated testing, you could imagine doing a similar thing in a deplo
 
 ## It's an Alpha
 
-Currently GraphSchema.io is in alpha testing with a small group accessing it to get free instances.  Cause it's an alpha, don't expect these instances to be high spec.  There's also no uptime or service level promises being made. The alpha isn't a performance test, it's about me getting to understand what features are needed, and about the alpha customers getting some free instances in return :-)
+Currently GraphSchema.io is in alpha testing with a small group accessing it to get free instances.  
+
+Because it's an alpha, don't expect these instances to be high spec.  There's also no uptime or service level promises being made. The alpha isn't a performance test, it's about me getting to understand what features are needed, and about the alpha customers getting some free instances in return :-)
 
 Once I feel that the alpha customers are happy with what's on offer, it'll move into a wider beta release with service tiers that'll offer higher spec machines, SSD, etc.
 
@@ -30,7 +32,9 @@ Once I feel that the alpha customers are happy with what's on offer, it'll move 
 
 ## What's the Underlying Technology
 
-GraphSchema.io is a GraphQL API built using [GraphSchema](https://github.com/MichaelJCompton/GraphSchemaTools).  That means GraphSchema.io is a really thin GraphQL layer backed by a GraphSchema store (which is in turn backed by Dgraph).  Because GraphSchema can do so much of the work of building a GraphQL API, GraphSchema.io turns out to be a GraphQL schema file defining the backing store and a really thin authentication and business logic layer.  GraphSchema gives you loads of power for little work!
+GraphSchema.io is a GraphQL API built using [GraphSchema](https://github.com/MichaelJCompton/GraphSchemaTools).  
+
+That means GraphSchema.io is a really thin GraphQL layer backed by a GraphSchema store (which is in turn backed by Dgraph).  Because GraphSchema can do so much of the work of building a GraphQL API, GraphSchema.io turns out to be a GraphQL schema file defining the backing store and a really thin authentication and business logic layer.  GraphSchema gives you loads of power for little work!
 
 Watch out for rolling updates of GraphSchema with all the features that make this possible.
 
@@ -38,7 +42,11 @@ The Dgraph/GraphSchema instances themselves are hosted in a GCP kubernetes clust
 
 ## Where's this Going?
 
-I'm using GraphSchema.io constantly.  I use it for development and testing of GraphSchema and the Dgraph C# client library.  As I need features to help me do that, I'm adding them to GraphSchema.io.  I rely on it because I need it to run smoothly and work well with my deployment and testing pipelines.  So I'm willing to support it and make GraphSchema.io and GraphSchema awesome!
+I'm using GraphSchema.io constantly.  
+
+I use it for development and testing of GraphSchema and the Dgraph C# client library.  
+
+As I need features to help me do that, I'm adding them to GraphSchema.io.  I rely on it because I need it to run smoothly and work well with my deployment and testing pipelines.  So I'm willing to support it and make GraphSchema.io and GraphSchema awesome!
 
 I'd love other people to use it to!
 
