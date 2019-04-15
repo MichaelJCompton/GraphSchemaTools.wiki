@@ -18,6 +18,6 @@ The GraphQL API is just for managing your infrastructure.  When you spin up a Dg
 
 ## Learn more
 
-- Check out how to use the GraphSchema.io's GraphQL API in [[Using GraphSchema.io]].
+- Check out how to use GraphSchema.io's GraphQL API in [[Using GraphSchema.io]].
 - If you already know about the API and just want to check something, try the [[Quickstart]].
 - Find out more about how GraphSchema.io was built and where it's headed in [[More About GraphSchema.io]].
