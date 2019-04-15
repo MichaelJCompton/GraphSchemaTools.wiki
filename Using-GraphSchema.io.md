@@ -1,6 +1,8 @@
 # Using GraphSchema.io
 
-GraphSchema.io hosts a GraphQL endpoint at https://graphschema.io/api/graphql.  Once you're a customer and have API keys, you can query the GraphQL schema from there and manage your infrastructure.
+GraphSchema.io hosts a GraphQL endpoint at https://graphschema.io/api/graphql.  
+
+Once you're a customer and have API keys, you use that GraphQL API to manage your infrastructure.
 
 To deploy a Dgraph instance you need to:
 
